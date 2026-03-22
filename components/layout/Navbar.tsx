@@ -24,28 +24,29 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
         scrolled
-          ? "bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md border-b border-zinc-200/50 dark:border-zinc-800/50"
-          : "bg-transparent"
+          ? "bg-white/10 dark:bg-black/10 backdrop-blur-sm border-b border-zinc-200/20 dark:border-white/10 shadow-lg"
+          : "bg-white/5 dark:bg-black/5 backdrop-blur-sm"
       )}
     >
-      <nav className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+
+      <nav className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between relative">
         {/* Logo */}
         <Link
           href="/"
-          className="text-sm font-medium tracking-tight hover:text-purple-600 transition-colors"
+          className="text-lg font-bold tracking-tighter bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent hover:from-purple-500 hover:to-blue-500 transition-all duration-300"
         >
           VV
         </Link>
 
         {/* Links — desktop */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-1">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+              className="px-4 py-2 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition-colors duration-200 rounded-md hover:bg-white/20 dark:hover:bg-white/10"
             >
               {link.label}
             </a>
@@ -56,7 +57,7 @@ export function Navbar() {
         <a
           href="/cv-valentino-villegas.pdf"
           download
-          className="text-xs font-medium px-4 py-2 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 hover:bg-zinc-700 dark:hover:bg-zinc-300 transition-colors"
+          className="group relative text-xs font-semibold px-5 py-2.5 rounded-full bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:from-purple-500 hover:to-blue-500 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 active:scale-95"
         >
           CV ↓
         </a>
