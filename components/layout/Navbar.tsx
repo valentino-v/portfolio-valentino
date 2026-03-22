@@ -6,10 +6,10 @@ import { siteConfig } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
-  { href: "#proyectos", label: "proyectos" },
-  { href: "#skills", label: "skills" },
-  { href: "#experiencia", label: "experiencia" },
-  { href: "#contacto", label: "contacto" },
+  { href: "#proyectos", label: "Proyectos" },
+  { href: "#skills", label: "Skills" },
+  { href: "#experiencia", label: "Experiencia" },
+  { href: "#contacto", label: "Contacto" },
 ];
 
 export function Navbar() {
