@@ -41,7 +41,7 @@ export default function TextType({
   variableSpeedEnabled = false,
   variableSpeedMin = 60,
   variableSpeedMax = 120,
-  loop = true,
+  loop = false,
   className,
 }: TextTypeProps) {
   const items = useMemo(() => {
@@ -53,6 +53,11 @@ export default function TextType({
   const [charIndex, setCharIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+
+  const longestText = useMemo(
+    () => items.reduce((longest, item) => (item.length > longest.length ? item : longest), ""),
+    [items]
+  );
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -137,20 +142,26 @@ export default function TextType({
 
   const current = items[index] ?? "";
   const visibleText = reducedMotion ? current : current.slice(0, charIndex);
+  const reserveCursor = showCursor && !reducedMotion;
 
   return (
     <span className={`${styles.wrapper} ${className ?? ""}`.trim()}>
-      <span aria-hidden="true">{visibleText}</span>
+      <span aria-hidden="true" className={styles.measure}>
+        {longestText}
+        {reserveCursor ? cursorCharacter : ""}
+      </span>
+      <span aria-hidden="true" className={styles.typed}>
+        {visibleText}
+        {showCursor && !reducedMotion ? (
+          <span
+            className={styles.cursor}
+            style={{ animationDuration: `${cursorBlinkDuration}s` }}
+          >
+            {cursorCharacter}
+          </span>
+        ) : null}
+      </span>
       <span className="sr-only">{items.join(" ")}</span>
-      {showCursor && !reducedMotion ? (
-        <span
-          aria-hidden="true"
-          className={styles.cursor}
-          style={{ animationDuration: `${cursorBlinkDuration}s` }}
-        >
-          {cursorCharacter}
-        </span>
-      ) : null}
     </span>
   );
 }

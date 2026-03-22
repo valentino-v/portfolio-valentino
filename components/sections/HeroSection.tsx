@@ -24,7 +24,7 @@ export function HeroSection() {
         <h2 className="text-5xl md:text-6xl font-light text-zinc-400 leading-tight mb-6 animate-fade-up animation-delay-100">
           <TextType
             text={[siteConfig.role]}
-            typingSpeed={75}
+            typingSpeed={50}
             pauseDuration={1500}
             showCursor
             cursorCharacter="_"
@@ -33,7 +33,7 @@ export function HeroSection() {
             variableSpeedEnabled={false}
             variableSpeedMin={60}
             variableSpeedMax={120}
-            cursorBlinkDuration={0.5}
+            cursorBlinkDuration={1}
           />
         </h2>
 

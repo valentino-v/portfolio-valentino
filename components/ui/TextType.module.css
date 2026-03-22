@@ -1,11 +1,29 @@
 .wrapper {
-  display: inline-flex;
-  align-items: baseline;
+  display: inline-grid;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.measure,
+.typed {
+  grid-area: 1 / 1;
+  line-height: inherit;
+}
+
+.measure {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.typed {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .cursor {
   display: inline-block;
-  margin-left: 0.08em;
+  margin-left: 0.06em;
   line-height: 1;
   animation-name: textTypeBlink;
   animation-timing-function: steps(1, end);
